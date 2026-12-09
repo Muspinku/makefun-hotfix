@@ -1,0 +1,39 @@
+# Hotfix tournament pool — all hard-filter PASS unless noted
+# Filter: 45-62 chars, exactly 1 line, commit prefix, hard repair verb +
+# specific broken object, zero weak words, zero ticket, zero "!", no trailing period.
+# Judge criteria in order: (1) genuine Friday 5 PM hotfix line; (2) sharpness;
+# (3) plausibility; (4) wit from the hour; (5) restraint.
+
+C1  52  fix: revert the deploy that charged every card twice [koordinator V1, juara bertahan]
+C2  57  fix: restore login after deploy wiped every session token [koordinator V2]
+C3  55  hotfix: checkout no longer charges cards twice on retry [koordinator V3 — GUGUR filter: tanpa kata-kerja-perbaikan keras ("no longer" = pasif); tetap di-turnamen, kalah kriteria #2]
+P1a 55  fix(billing): cap 4:58 PM double-charge loop on retries
+P1b 58  revert(billing): undo 4:58 PM deploy double-charging cards
+P2a 52  revert: undo 4:59 PM migration wiping prod user rows
+P2b 54  revert: undo 4:59 PM drop that emptied the users table
+P3a 52  fix(auth): restore sessions wiped by the 5 PM deploy
+P3b 47  fix(auth): reissue prod tokens wiped at 4:59 PM
+P4a 54  fix(webhook): kill 5 PM retry storm flooding the queue
+P4b 54  fix(worker): drain 4:59 PM retry storm before midnight
+W1  57  fix: revert the 5 PM deploy that charged every card twice [JUARA]
+W1b 60  fix: revert the 4:58 PM deploy that charged every card twice
+W2  55  fix: revert Friday deploy that charged every card twice
+W3  53  revert: undo Friday 5 PM deploy double-charging cards
+X1  55  fix(billing): stop 4:58 PM double-charge on every retry
+X2  53  fix(auth): restore prod sessions wiped by 5 PM deploy
+X3  52  revert: undo 4:59 PM migration that wiped prod users
+
+# Family winners: billing W1, auth X2, migration P2b, webhook P4a.
+# Final round-robin (W1, X2, P2b, P4a, C3):
+#   W1 4-0 (beat X2 m1, P2b m1-2, P4a m1-2, C3 m2-3)
+#   X2 3-1 (beat P2b m1, P4a m1, C3)
+#   P2b 2-2 (beat P4a m1, C3)
+#   P4a 1-3 (beat C3)
+#   C3 0-4
+# Runner-up X2: same triple info, but wiped sessions are less visceral
+# than every card charged twice; W1 names the cause (the deploy) explicitly.
+# W1 vs C1 (V1): W1 keeps V1's triple info, adds the 5 PM hour wit that
+# the coordinator flagged as V1's one weakness; the 5 extra chars buy hard
+# information (the hour), so sharpness is effectively equal — merge rule
+# satisfied, V1 is replaced legitimately.
+# Champion is NOT byte-identical to any PDF reference line (verified).

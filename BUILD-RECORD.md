@@ -29,7 +29,7 @@
 
 ## Repo (diisi setelah push)
 - Repo: https://github.com/Muspinku/makefun-hotfix
-- Commit entri: (diisi)
+- Commit entri: a6d02125c37db13125bd7c9a03fe8cdb61d2196d
 - Submitted HEAD: (diisi parent saat bundle/check/submit)
 
 ## Yang parent lakukan — bundle → check → submit (deadline final 10 Des 07:01 WIB; ronde 1 tutup 9 Des 15:01 WIB)
